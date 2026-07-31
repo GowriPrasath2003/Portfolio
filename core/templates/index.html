@@ -1,0 +1,948 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>{{ page_title }}</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicon/devicon@v2.15.1/devicon.min.css"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#4f2500",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "primary": "#c0c1ff",
+                    "on-secondary-fixed": "#001e2c",
+                    "tertiary-fixed": "#ffdcc5",
+                    "surface-dim": "#131313",
+                    "on-background": "#e5e2e1",
+                    "on-secondary-container": "#00374d",
+                    "secondary-container": "#00a6e0",
+                    "on-surface-variant": "#c7c4d7",
+                    "error": "#ffb4ab",
+                    "on-primary-container": "#0d0096",
+                    "surface-variant": "#353534",
+                    "on-secondary": "#00354a",
+                    "surface-container-high": "#2a2a2a",
+                    "inverse-on-surface": "#313030",
+                    "primary-container": "#8083ff",
+                    "on-surface": "#e5e2e1",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary": "#ffb783",
+                    "surface": "#131313",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#7bd0ff",
+                    "tertiary-container": "#d97721",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-secondary-fixed-variant": "#004c69",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "on-primary-fixed": "#07006c",
+                    "outline": "#908fa0",
+                    "on-tertiary-container": "#452000",
+                    "error-container": "#93000a",
+                    "on-error": "#690005",
+                    "surface-tint": "#c0c1ff",
+                    "primary-fixed": "#e1e0ff",
+                    "secondary-fixed-dim": "#7bd0ff",
+                    "secondary-fixed": "#c4e7ff",
+                    "surface-container": "#201f1f",
+                    "background": "#131313",
+                    "on-tertiary-fixed": "#301400",
+                    "inverse-primary": "#494bd6",
+                    "outline-variant": "#464554",
+                    "surface-container-highest": "#353534",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "on-primary": "#1000a9",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-bright": "#393939",
+                    "surface-container-low": "#1c1b1b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "margin-desktop": "40px",
+                    "gutter": "24px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Montserrat"],
+                    "display-lg": ["Montserrat"],
+                    "body-md": ["Montserrat"],
+                    "headline-md": ["Montserrat"],
+                    "body-lg": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+</script>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="font-body-md text-body-md bg-background">
+<!-- Global Background Shader (fixed, full-page, animated liquid backdrop) -->
+<div class="fixed inset-0 z-[-1] opacity-40">
+<div class="w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_12" style="display:block;width:100%;height:100%"></canvas>
+</div>
+</div>
+<!-- Navigation -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-white/10 h-20">
+<nav class="flex justify-between items-center h-full px-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">Gowri Prasath</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-bold border-b-2 border-primary pb-1" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#skills">Skills</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#projects">Projects</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#services">Services</a>
+<a class="px-6 py-2 bg-primary-container text-on-primary-container rounded-lg font-bold hover:bg-secondary transition-colors" href="#contact">Hire Me</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main>
+<!-- Page 1: Liquid Glass Hero (photo has no background, just floats on the shader) -->
+<section class="relative h-[220vh] w-full" id="hero">
+<div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
+
+<!-- Background huge text "DEVELOPER" -->
+<div id="hero-bg-text" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
+    <div class="font-black text-white/[0.10] uppercase leading-none select-none" style="font-family: Montserrat, sans-serif; font-size: 10vw; letter-spacing: 0.08em; -webkit-text-stroke: 1px rgba(192,193,255,0.08); white-space: nowrap;">
+        DEVELOPER
+    </div>
+</div>
+
+<!-- Name / role, revealed as the photo slides right -->
+<div id="hero-text" class="absolute left-margin-mobile md:left-margin-desktop z-10 text-left pointer-events-none" style="opacity: 0; max-width: 480px;">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg hero-gradient-text uppercase tracking-tighter">
+                    Gowri Prasath
+                </h1>
+<p class="font-headline-md text-headline-md text-secondary uppercase tracking-[0.2em] font-light mt-4">
+                    Full Stack Developer
+                </p>
+<div class="mt-6 border-l-2 pl-4" style="border-color: rgba(192,193,255,0.4);">
+<p class="text-on-surface-variant text-body-md leading-relaxed" style="font-style:italic; color: rgba(199,196,215,0.9);">
+                        &ldquo;I transform complex ideas into simple, elegant software solutions.
+                        Focused on quality, innovation, and real-world impact.&rdquo;
+                    </p>
+</div>
+</div>
+
+<!-- Floating cutout photo, no background, just a liquid glow behind it -->
+<div id="hero-photo" class="relative z-10">
+<div class="hero-photo-glow"></div>
+<div class="hero-photo-ring"></div>
+<div class="hero-photo-ring-2"></div>
+<img alt="Gowri Prasath" class="hero-photo-img" src="{% static 'images/profile.png' %}"/>
+</div>
+</div>
+</section>
+
+<!-- Page 2: Laptop opens front-to-back, "Welcome to my Portfolio" on its screen -->
+<section class="relative h-[200vh] w-full" id="experience">
+<div class="sticky top-0 h-screen w-full flex items-center justify-center bg-surface-container-lowest overflow-hidden">
+
+<!-- VS Code style animated coding background -->
+<canvas id="vscode-bg-canvas" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.5;pointer-events:none;z-index:0;"></canvas>
+
+<div class="relative w-full h-full flex flex-col items-center justify-center p-8" style="z-index:1;">
+<div class="w-full h-3/4 max-w-5xl" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_13" style="width:100%;height:100%"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- About Me Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="about">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="relative order-2 md:order-1">
+<div class="aspect-square rounded-2xl overflow-hidden glass-card p-2">
+<img alt="Gowri Prasath Portrait" class="w-full h-full object-cover object-top rounded-xl filter grayscale hover:grayscale-0 transition-all duration-700" src="{% static 'images/about_me.png' %}"/>
+</div>
+<div class="absolute -bottom-6 -right-6 p-6 glass-card rounded-xl hidden lg:block">
+<div class="text-primary font-bold text-4xl">2+</div>
+<div class="text-on-surface-variant font-label-sm">Years Experience</div>
+</div>
+</div>
+<div class="space-y-8 order-1 md:order-2">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Technical Excellence</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        I specialize in building secure, scalable, and high-performance web applications using modern technologies. From designing intuitive user interfaces to developing robust backend systems and optimizing databases, I focus on creating solutions that are reliable, maintainable, and tailored to real business needs.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        With experience in full-stack development and database administration, I ensure every project is built with clean architecture, efficient performance, and attention to detail.
+                    </p>
+<div class="flex gap-4">
+<a class="px-8 py-3 bg-primary text-on-primary font-bold rounded-lg hover:shadow-[0_0_20px_rgba(192,193,255,0.4)] transition-all" href="#contact">Download CV</a>
+<a class="px-8 py-3 border border-secondary text-secondary font-bold rounded-lg hover:bg-secondary/10 transition-all" href="#projects">View Projects</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="py-24 bg-surface-container-low px-margin-mobile md:px-margin-desktop relative overflow-hidden" id="skills">
+<div class="max-w-container-max mx-auto text-center mb-12">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Core Competencies</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Explore my technical expertise, programming languages, frameworks, and architecture tools by category.</p>
+</div>
+
+<!-- Category Navigation Bar -->
+<div class="max-w-4xl mx-auto mb-12 flex flex-wrap items-center justify-center gap-3 p-2.5 glass-card rounded-2xl border border-white/10">
+<button onclick="switchSkillTab('frontend')" data-tab="frontend" id="tab-btn-frontend" class="skill-tab-btn active px-6 py-3.5 rounded-xl font-bold text-body-md flex items-center gap-2.5 transition-all duration-300 bg-primary text-on-primary shadow-[0_0_25px_rgba(192,193,255,0.4)] scale-105">
+<span class="material-symbols-outlined text-xl">terminal</span>
+<span>Frontend</span>
+<span class="badge-count px-2.5 py-0.5 bg-black/25 text-white rounded-full text-xs font-bold">9</span>
+</button>
+
+<button onclick="switchSkillTab('backend')" data-tab="backend" id="tab-btn-backend" class="skill-tab-btn px-6 py-3.5 rounded-xl font-bold text-body-md flex items-center gap-2.5 transition-all duration-300 text-on-surface-variant hover:text-white hover:bg-white/5">
+<span class="material-symbols-outlined text-xl">settings_ethernet</span>
+<span>Backend</span>
+<span class="badge-count px-2.5 py-0.5 bg-white/10 text-on-surface-variant rounded-full text-xs font-semibold">10</span>
+</button>
+
+<button onclick="switchSkillTab('database')" data-tab="database" id="tab-btn-database" class="skill-tab-btn px-6 py-3.5 rounded-xl font-bold text-body-md flex items-center gap-2.5 transition-all duration-300 text-on-surface-variant hover:text-white hover:bg-white/5">
+<span class="material-symbols-outlined text-xl">database</span>
+<span>Database</span>
+<span class="badge-count px-2.5 py-0.5 bg-white/10 text-on-surface-variant rounded-full text-xs font-semibold">10</span>
+</button>
+
+<button onclick="switchSkillTab('tools')" data-tab="tools" id="tab-btn-tools" class="skill-tab-btn px-6 py-3.5 rounded-xl font-bold text-body-md flex items-center gap-2.5 transition-all duration-300 text-on-surface-variant hover:text-white hover:bg-white/5">
+<span class="material-symbols-outlined text-xl">construction</span>
+<span>Tools & Technologies</span>
+<span class="badge-count px-2.5 py-0.5 bg-white/10 text-on-surface-variant rounded-full text-xs font-semibold">12</span>
+</button>
+</div>
+
+<!-- Skills Panels -->
+<div class="max-w-5xl mx-auto">
+
+<!-- 1. Frontend Panel -->
+<div id="panel-frontend" class="skill-panel active-panel" style="display: block;">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/html5/html5-original.svg" class="w-7 h-7 object-contain" alt="HTML5"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">HTML5</h4>
+<p class="text-xs text-on-surface-variant">Markup & Semantic Structure</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">01</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/css3/css3-original.svg" class="w-7 h-7 object-contain" alt="CSS3"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">CSS3</h4>
+<p class="text-xs text-on-surface-variant">Styling, Flexbox & Grid</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">02</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/javascript/javascript-original.svg" class="w-7 h-7 object-contain rounded" alt="JavaScript"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">JavaScript (ES6+)</h4>
+<p class="text-xs text-on-surface-variant">Async, DOM & Logic</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">03</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/tailwindcss/tailwindcss-original.svg" class="w-7 h-7 object-contain" alt="Tailwind CSS"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Tailwind CSS</h4>
+<p class="text-xs text-on-surface-variant">Utility-first CSS Framework</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">04</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/bootstrap/bootstrap-original.svg" class="w-7 h-7 object-contain" alt="Bootstrap"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Bootstrap</h4>
+<p class="text-xs text-on-surface-variant">Responsive Component UI</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">05</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/alpinejs/alpinejs-original.svg" class="w-7 h-7 object-contain" alt="Alpine.js"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Alpine.js</h4>
+<p class="text-xs text-on-surface-variant">Lightweight Reactive UI</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">06</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">devices</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Responsive Web Design</h4>
+<p class="text-xs text-on-surface-variant">Mobile-first Layouts</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">07</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">sync_alt</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">AJAX</h4>
+<p class="text-xs text-on-surface-variant">Asynchronous Data Transfer</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">08</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/jquery/jquery-original.svg" class="w-7 h-7 object-contain" alt="jQuery"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">jQuery</h4>
+<p class="text-xs text-on-surface-variant">DOM Manipulation & Effects</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">09</span>
+</div>
+</div>
+</div>
+
+<!-- 2. Backend Panel -->
+<div id="panel-backend" class="skill-panel" style="display: none;">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/python/python-original.svg" class="w-7 h-7 object-contain" alt="Python"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Python</h4>
+<p class="text-xs text-on-surface-variant">Object-Oriented Programming</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">01</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/django/django-plain.svg" class="w-7 h-7 object-contain filter invert opacity-80" alt="Django"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Django</h4>
+<p class="text-xs text-on-surface-variant">High-level Web Framework</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">02</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/django/django-plain.svg" class="w-7 h-7 object-contain filter invert opacity-80" alt="DRF"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Django REST Framework (DRF)</h4>
+<p class="text-xs text-on-surface-variant">RESTful API Endpoints</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">03</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">api</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">REST API Development</h4>
+<p class="text-xs text-on-surface-variant">Scalable Backend Architecture</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">04</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">lock</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Authentication & Authorization</h4>
+<p class="text-xs text-on-surface-variant">JWT, Session & OAuth</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">05</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">account_tree</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">MVC / MVT Architecture</h4>
+<p class="text-xs text-on-surface-variant">Clean Code Pattern Design</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">06</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">dataset</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">CRUD Operations</h4>
+<p class="text-xs text-on-surface-variant">Data Lifecycle Management</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">07</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">hub</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">API Integration</h4>
+<p class="text-xs text-on-surface-variant">Third-party Service Exchange</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">08</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">admin_panel_settings</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Role-Based Access (RBAC)</h4>
+<p class="text-xs text-on-surface-variant">User Permission Management</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">09</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">folder_managed</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">File Upload & Management</h4>
+<p class="text-xs text-on-surface-variant">Media Storage & Processing</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">10</span>
+</div>
+</div>
+</div>
+
+<!-- 3. Database Panel -->
+<div id="panel-database" class="skill-panel" style="display: none;">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/mysql/mysql-original.svg" class="w-7 h-7 object-contain" alt="MySQL"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">MySQL</h4>
+<p class="text-xs text-on-surface-variant">Relational RDBMS Engine</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">01</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/postgresql/postgresql-original.svg" class="w-7 h-7 object-contain" alt="PostgreSQL"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">PostgreSQL</h4>
+<p class="text-xs text-on-surface-variant">Enterprise Object RDBMS</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">02</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/sqlite/sqlite-original.svg" class="w-7 h-7 object-contain" alt="SQLite"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">SQLite</h4>
+<p class="text-xs text-on-surface-variant">Embedded SQL Engine</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">03</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">table_chart</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">SQL</h4>
+<p class="text-xs text-on-surface-variant">Structured Query Language</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">04</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">schema</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Database Design</h4>
+<p class="text-xs text-on-surface-variant">ERD & Schema Normalization</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">05</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">speed</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Query Optimization</h4>
+<p class="text-xs text-on-surface-variant">Low-latency Execution</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">06</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">manage_search</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Database Administration (DBA)</h4>
+<p class="text-xs text-on-surface-variant">User Roles & Maintenance</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">07</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">settings_backup_restore</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Database Backup & Restore</h4>
+<p class="text-xs text-on-surface-variant">Disaster Recovery & Dumps</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">08</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">move_up</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Data Migration</h4>
+<p class="text-xs text-on-surface-variant">Schema Evolution Scripts</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">09</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">tune</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Indexing & Performance Tuning</h4>
+<p class="text-xs text-on-surface-variant">B-Tree & Query Plan Optimization</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">10</span>
+</div>
+</div>
+</div>
+
+<!-- 4. Tools Panel -->
+<div id="panel-tools" class="skill-panel" style="display: none;">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/git/git-original.svg" class="w-7 h-7 object-contain" alt="Git"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Git</h4>
+<p class="text-xs text-on-surface-variant">Distributed Version Control</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">01</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/github/github-original.svg" class="w-7 h-7 object-contain filter invert" alt="GitHub"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">GitHub</h4>
+<p class="text-xs text-on-surface-variant">Code Hosting & Collaboration</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">02</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/docker/docker-original.svg" class="w-7 h-7 object-contain" alt="Docker"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Docker</h4>
+<p class="text-xs text-on-surface-variant">Containerization Platform</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">03</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/vscode/vscode-original.svg" class="w-7 h-7 object-contain" alt="VS Code"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">VS Code</h4>
+<p class="text-xs text-on-surface-variant">Primary Code Editor</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">04</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/postman/postman-original.svg" class="w-7 h-7 object-contain" alt="Postman"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Postman</h4>
+<p class="text-xs text-on-surface-variant">API Testing & Documentation</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">05</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">dns</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">pgAdmin</h4>
+<p class="text-xs text-on-surface-variant">PostgreSQL Management Tool</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">06</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/php/php-original.svg" class="w-7 h-7 object-contain" alt="phpMyAdmin"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">phpMyAdmin</h4>
+<p class="text-xs text-on-surface-variant">MySQL Administration GUI</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">07</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">dns</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">XAMPP</h4>
+<p class="text-xs text-on-surface-variant">Local Web Server Environment</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">08</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/linux/linux-original.svg" class="w-7 h-7 object-contain" alt="Linux"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Linux (Basic)</h4>
+<p class="text-xs text-on-surface-variant">Command Line & Shell Scripts</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">09</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<img src="https://cdn.jsdelivr.net/gh/devicon/devicon/icons/windows8/windows8-original.svg" class="w-7 h-7 object-contain" alt="Windows"/>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">Windows Server (Basic)</h4>
+<p class="text-xs text-on-surface-variant">IIS & OS Environment Setup</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">10</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">code_blocks</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">JSON</h4>
+<p class="text-xs text-on-surface-variant">Data Interchange Format</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">11</span>
+</div>
+
+<div class="skill-card-item glass-card p-5 rounded-2xl flex items-center justify-between border border-white/10 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(192,193,255,0.15)] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">cloud_sync</span>
+</div>
+<div>
+<h4 class="font-bold text-body-lg text-on-surface group-hover:text-primary transition-colors">RESTful APIs</h4>
+<p class="text-xs text-on-surface-variant">Stateless Web Architecture</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary/60 font-mono">12</span>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- Guaranteed Inline Tab Switcher Script -->
+<script>
+window.switchSkillTab = function(cat) {
+    const tabs = document.querySelectorAll('.skill-tab-btn');
+    const panels = document.querySelectorAll('.skill-panel');
+
+    tabs.forEach(tab => {
+        const badge = tab.querySelector('.badge-count');
+        if (tab.getAttribute('data-tab') === cat) {
+            tab.className = 'skill-tab-btn active px-6 py-3.5 rounded-xl font-bold text-body-md flex items-center gap-2.5 transition-all duration-300 bg-primary text-on-primary shadow-[0_0_25px_rgba(192,193,255,0.4)] scale-105';
+            if (badge) badge.className = 'badge-count px-2.5 py-0.5 bg-black/25 text-white rounded-full text-xs font-bold';
+        } else {
+            tab.className = 'skill-tab-btn px-6 py-3.5 rounded-xl font-bold text-body-md flex items-center gap-2.5 transition-all duration-300 text-on-surface-variant hover:text-white hover:bg-white/5';
+            if (badge) badge.className = 'badge-count px-2.5 py-0.5 bg-white/10 text-on-surface-variant rounded-full text-xs font-semibold';
+        }
+    });
+
+    panels.forEach(panel => {
+        if (panel.id === 'panel-' + cat) {
+            panel.style.display = 'block';
+            panel.classList.add('active-panel');
+        } else {
+            panel.style.display = 'none';
+            panel.classList.remove('active-panel');
+        }
+    });
+};
+</script>
+</section>
+<!-- Projects Showcase Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="projects">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+<div class="max-w-xl">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Work Portfolio</h2>
+<p class="text-on-surface-variant">A selection of real-world software I've built.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="group relative overflow-hidden rounded-2xl glass-card p-8">
+<span class="text-secondary font-label-sm mb-2 uppercase tracking-widest">Enterprise</span>
+<h4 class="text-headline-md font-bold mb-2 mt-2">MMS-KYB</h4>
+<p class="text-on-surface-variant">Maintenance Management System built for KYB Motorcycle Suspension India Pvt Ltd — covering breakdown tracking, counter measures, and preventive maintenance scheduling. Built with Django 5.2, PostgreSQL, and Tailwind CSS.</p>
+</div>
+</div>
+</section>
+<!-- Expert Services Section -->
+<section class="py-24 bg-surface px-margin-mobile md:px-margin-desktop" id="services">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Core Offerings</h2>
+<p class="text-on-surface-variant">Freelance development services for growing businesses.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="p-8 glass-card rounded-2xl border-l-4 border-l-primary group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">web</span>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Web Dev</h3>
+<p class="text-on-surface-variant text-body-md">Building high-performance, responsive web applications using Django.</p>
+</div>
+<div class="p-8 glass-card rounded-2xl border-l-4 border-l-primary group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">api</span>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Backend API</h3>
+<p class="text-on-surface-variant text-body-md">Architecting scalable, secure backends for business software.</p>
+</div>
+<div class="p-8 glass-card rounded-2xl border-l-4 border-l-primary group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">cloud_upload</span>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Deployment</h3>
+<p class="text-on-surface-variant text-body-md">Setting up hosting, databases, and deployment pipelines.</p>
+</div>
+<div class="p-8 glass-card rounded-2xl border-l-4 border-l-primary group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">dynamic_feed</span>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Reports & Exports</h3>
+<p class="text-on-surface-variant text-body-md">Excel/CSV report generation and data-heavy dashboards.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact & Form Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="contact">
+<div class="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-2">
+<div class="p-12 md:p-16 space-y-8 bg-surface-container-high">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Let's Build Together</h2>
+<p class="text-on-surface-variant text-body-lg">Have a project in mind or just want to chat about tech? Drop me a message and I'll get back to you within 24 hours.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">mail</span>
+</div>
+<div>
+<div class="text-label-sm text-secondary uppercase font-bold">Email Me</div>
+<div class="text-body-lg">your-email@example.com</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div>
+<div class="text-label-sm text-secondary uppercase font-bold">Base Location</div>
+<div class="text-body-lg">Chennai, India</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-12 md:p-16">
+<form class="space-y-6" method="post" action="{% url 'index' %}">
+{% csrf_token %}
+<div class="grid md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-label-sm font-bold text-on-surface-variant uppercase">Name</label>
+<input class="w-full bg-surface-container border-white/10 rounded-lg p-4 focus:ring-secondary focus:border-secondary transition-all" placeholder="John Doe" type="text" name="name"/>
+</div>
+<div class="space-y-2">
+<label class="text-label-sm font-bold text-on-surface-variant uppercase">Email</label>
+<input class="w-full bg-surface-container border-white/10 rounded-lg p-4 focus:ring-secondary focus:border-secondary transition-all" placeholder="john@example.com" type="email" name="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-sm font-bold text-on-surface-variant uppercase">Service</label>
+<select class="w-full bg-surface-container border-white/10 rounded-lg p-4 focus:ring-secondary focus:border-secondary transition-all" name="service">
+<option>Web Development</option>
+<option>Backend API</option>
+<option>Cloud Deployment</option>
+<option>Other Inquiry</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-label-sm font-bold text-on-surface-variant uppercase">Message</label>
+<textarea class="w-full bg-surface-container border-white/10 rounded-lg p-4 focus:ring-secondary focus:border-secondary transition-all" placeholder="Tell me about your project..." rows="4" name="message"></textarea>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-bold rounded-lg hover:shadow-[0_0_25px_rgba(192,193,255,0.4)] transition-all" type="submit">Send Inquiry</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-10 bg-surface border-t border-white/10">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto gap-base">
+<div class="font-headline-md text-headline-md font-bold text-primary">Gowri Prasath</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant text-center md:text-left">
+                &copy; 2025 Gowri Prasath. Built with precision.
+            </div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">LinkedIn</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">GitHub</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Twitter</a>
+</div>
+</div>
+</footer>
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DevLumina | Full Stack Developer Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#4f2500",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "primary": "#c0c1ff",
+                    "on-secondary-fixed": "#001e2c",
+                    "tertiary-fixed": "#ffdcc5",
+                    "surface-dim": "#131313",
+                    "on-background": "#e5e2e1",
+                    "on-secondary-container": "#00374d",
+                    "secondary-container": "#00a6e0",
+                    "on-surface-variant": "#c7c4d7",
+                    "error": "#ffb4ab",
+                    "on-primary-container": "#0d0096",
+                    "surface-variant": "#353534",
+                    "on-secondary": "#00354a",
+                    "surface-container-high": "#2a2a2a",
+                    "inverse-on-surface": "#313030",
+                    "primary-container": "#8083ff",
+                    "on-surface": "#e5e2e1",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary": "#ffb783",
+                    "surface": "#131313",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#7bd0ff",
+                    "tertiary-container": "#d97721",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-secondary-fixed-variant": "#004c69",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "on-primary-fixed": "#07006c",
+                    "outline": "#908fa0",
+                    "on-tertiary-container": "#452000",
+                    "error-container": "#93000a",
+                    "on-error": "#690005",
+                    "surface-tint": "#c0c1ff",
+                    "primary-fixed": "#e1e0ff",
+                    "secondary-fixed-dim": "#7bd0ff",
+                    "secondary-fixed": "#c4e7ff",
+                    "surface-container": "#201f1f",
+                    "background": "#131313",
+                    "on-tertiary-fixed": "#301400",
+                    "inverse-primary": "#494bd6",
+                    "outline-variant": "#464554",
+                    "surface-container-highest": "#353534",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "on-primary": "#1000a9",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-bright": "#393939",
+                    "surface-container-low": "#1c1b1b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "margin-desktop": "40px",
+                    "gutter": "24px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Montserrat"],
+                    "display-lg": ["Montserrat"],
+                    "body-md": ["Montserrat"],
+                    "headline-md": ["Montserrat"],
+                    "body-lg": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hero-gradient-text {
+            background: linear-gradient(135deg, #c0c1ff 0%, #7bd0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .skill-chip {
+            background: rgba(192, 193, 255, 0.1);
+            color: #c0c1ff;
+            border: 1px solid rgba(192, 193, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md bg-background">
+<!-- Global Background Shader -->
+<div class="fixed inset-0 z-[-1] opacity-40">
+<!-- STITCH_SHADER_START:ANIMATION_12 class="w-full h-full" -->
+<div class="w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_12" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_12');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Electric Indigo & Charcoal theme
+    // Charcoal: #121212
+    // Electric Indigo/Blue: #6366f1 and #38bdf8
+    
+    float motion = sin(uv.x * 3.0 + u_time * 0.5) * cos(uv.y * 2.0 - u_time * 0.3);
+    float pulse = sin(u_time * 0.8) * 0.1 + 0.9;
+    
+    vec3 charcoal = vec3(0.07, 0.07, 0.07);
+    vec3 indigo = vec3(0.38, 0.40, 0.94);
+    vec3 electricBlue = vec3(0.22, 0.74, 0.97);
+    
+    vec3 color = mix(charcoal, indigo, motion * 0.2 + 0.1);
+    color = mix(color, electricBlue, pow(max(0.0, motion), 3.0) * 0.4 * pulse);
+    
+    // Add subtle grain/noise
+    float noise = fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453);
+    color += noise * 0.02;
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_12 -->
+</div>
+<!-- Navigation -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-white/10 h-20">
+<nav class="flex justify-between items-center h-full px-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">DevLumina</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-bold border-b-2 border-primary pb-1" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#skills">Skills</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#projects">Projects</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#services">Services</a>
+<a class="px-6 py-2 bg-primary-container text-on-primary-container rounded-lg font-bold hover:bg-secondary transition-colors" href="#contact">Hire Me</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex flex-col items-center justify-center pt-20 px-margin-mobile md:px-margin-desktop overflow-hidden" id="hero">
+<div class="z-10 text-center space-y-6 max-w-4xl">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg hero-gradient-text uppercase tracking-tighter">
+                    Arthur Vance
+                </h1>
+<p class="font-headline-md text-headline-md text-secondary uppercase tracking-[0.2em] font-light">
+                    Full Stack Developer
+                </p>
+<div class="relative w-64 h-64 md:w-80 md:h-80 mx-auto group">
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-3xl group-hover:bg-secondary/30 transition-all duration-700"></div>
+<img alt="Arthur Vance" class="relative z-10 w-full h-full object-cover rounded-full border-2 border-white/10 shadow-2xl transition-transform duration-500 hover:scale-105" src="https://lh3.googleusercontent.com/aida/AP1WRLsQ-LfyduZKp_PIRRhbfDBbYbSyYyFNuntpCPYI51jwP7GINS2uaPz_ZB9JdJDasWZ5ttynhhjma894TTFMluEMoP3_0Zg9KYF4q7EoKZk4evALuyjcl3DZpvcoBwfp2FRvu0mI7GwoTNBT88NXA88ntwA_2Oze32HRa9HiFz6Zj3aUpfuQlmnSHq3XUi6yU5seXSSrdhSLWDCnl9PDh9kGe4YP0j1SuNf-1oVx6zqM9JChFaSg8o-jX2Tx"/>
+</div>
+<div class="flex justify-center gap-4 pt-8">
+<span class="material-symbols-outlined animate-bounce text-primary text-4xl">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Laptop Experience Section -->
+<section class="relative h-[200vh] w-full" id="experience">
+<div class="sticky top-0 h-screen w-full flex items-center justify-center bg-surface-container-lowest overflow-hidden">
+<div class="absolute inset-0 z-0 opacity-20">
+<!-- STITCH_SHADER_START:ANIMATION_12 class="w-full h-full" -->
+<div class="w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_12" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_12');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Electric Indigo & Charcoal theme
+    // Charcoal: #121212
+    // Electric Indigo/Blue: #6366f1 and #38bdf8
+    
+    float motion = sin(uv.x * 3.0 + u_time * 0.5) * cos(uv.y * 2.0 - u_time * 0.3);
+    float pulse = sin(u_time * 0.8) * 0.1 + 0.9;
+    
+    vec3 charcoal = vec3(0.07, 0.07, 0.07);
+    vec3 indigo = vec3(0.38, 0.40, 0.94);
+    vec3 electricBlue = vec3(0.22, 0.74, 0.97);
+    
+    vec3 color = mix(charcoal, indigo, motion * 0.2 + 0.1);
+    color = mix(color, electricBlue, pow(max(0.0, motion), 3.0) * 0.4 * pulse);
+    
+    // Add subtle grain/noise
+    float noise = fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453);
+    color += noise * 0.02;
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_12 -->
+</div>
+<div class="relative w-full h-full flex flex-col items-center justify-center p-8">
+<!-- STITCH_THREEJS_START:ANIMATION_13 class="w-full h-3/4 max-w-5xl" -->
+<div class="w-full h-3/4 max-w-5xl" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_13" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_13');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  (function() {
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+  const height = container.clientHeight || window.innerHeight;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+  // Position camera to look at the laptop from the front
+  camera.position.set(0, 2, 6);
+  camera.lookAt(0, 0.5, 0);
+
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(devicePixelRatio);
+  container.appendChild(renderer.domElement);
+
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+  scene.add(ambientLight);
+
+  const pointLight = new THREE.PointLight(0x6366f1, 1.5, 15);
+  pointLight.position.set(2, 4, 3);
+  scene.add(pointLight);
+
+  // Laptop Group
+  const laptop = new THREE.Group();
+  scene.add(laptop);
+
+  // Base (Bottom part) - Stationary
+  const baseGeo = new THREE.BoxGeometry(4, 0.15, 2.8);
+  const baseMat = new THREE.MeshPhongMaterial({ color: 0x222222, shininess: 80 });
+  const base = new THREE.Mesh(baseGeo, baseMat);
+  laptop.add(base);
+
+  // Keyboard area detail
+  const kbGeo = new THREE.BoxGeometry(3.6, 0.05, 1.8);
+  const kbMat = new THREE.MeshPhongMaterial({ color: 0x111111 });
+  const kb = new THREE.Mesh(kbGeo, kbMat);
+  kb.position.y = 0.1;
+  kb.position.z = 0.2;
+  laptop.add(kb);
+
+  // Trackpad detail
+  const tpGeo = new THREE.BoxGeometry(1, 0.02, 0.6);
+  const tpMat = new THREE.MeshPhongMaterial({ color: 0x181818 });
+  const tp = new THREE.Mesh(tpGeo, tpMat);
+  tp.position.y = 0.09;
+  tp.position.z = 1;
+  laptop.add(tp);
+
+  // Screen Group (The lid) - Pivot at the back (z = -1.4)
+  const screenGroup = new THREE.Group();
+  screenGroup.position.set(0, 0.08, -1.4); 
+  laptop.add(screenGroup);
+
+  // Lid mesh
+  const lidGeo = new THREE.BoxGeometry(4, 0.1, 2.8);
+  const lidMat = new THREE.MeshPhongMaterial({ color: 0x333333, shininess: 100 });
+  const lid = new THREE.Mesh(lidGeo, lidMat);
+  lid.position.z = 1.4; // Offset lid so hinge is at back
+  screenGroup.add(lid);
+
+  // The actual screen panel (Facing "front to back" when closed, opens toward user)
+  // When rotation.x is 0, it's flat on the base.
+  // When rotation.x is -Math.PI/2 (or similar), it's open.
+  const innerScreenGeo = new THREE.PlaneGeometry(3.8, 2.6);
+  const innerScreenMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+  const innerScreen = new THREE.Mesh(innerScreenGeo, innerScreenMat);
+  
+  // Rotate plane so it faces "down" (inner side of lid)
+  innerScreen.rotation.x = Math.PI / 2;
+  innerScreen.position.y = -0.06; // Slightly below lid surface
+  innerScreen.position.z = 1.4;
+  screenGroup.add(innerScreen);
+
+  // Welcome Content Texture (Canvas)
+  const welcomeCanvas = document.createElement('canvas');
+  welcomeCanvas.width = 1024;
+  welcomeCanvas.height = 700;
+  const ctx = welcomeCanvas.getContext('2d');
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, 1024, 700);
+  
+  // Design elements on screen
+  ctx.fillStyle = '#6366f1';
+  ctx.font = 'bold 64px Montserrat, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Welcome to my', 512, 280);
+  
+  ctx.font = 'bold 84px Montserrat, sans-serif';
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillText('Portfolio', 512, 380);
+  
+  ctx.font = '32px Montserrat, sans-serif';
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillText('Full Stack Developer | Creative Engineer', 512, 460);
+  
+  // Minimal border
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(40, 40, 944, 620);
+
+  const texture = new THREE.CanvasTexture(welcomeCanvas);
+  innerScreenMat.map = texture;
+
+  // Scroll logic
+  let scrollPercent = 0;
+  window.addEventListener('scroll', () => {
+    // We target the section containing this 3D scene
+    const section = container.closest('section');
+    if (!section) return;
+    const rect = section.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+    
+    // Animation progress (0 to 1) as section passes through viewport
+    // Starts when section top hits viewport bottom, ends when section bottom hits viewport top
+    const start = viewportHeight;
+    const end = -rect.height;
+    const current = rect.top;
+    
+    scrollPercent = Math.max(0, Math.min(1, (start - current) / (start - end)));
+    
+    // Open from front to back: Rotation from 0 (closed) to approx -2.0 radians (open)
+    screenGroup.rotation.x = -scrollPercent * 2.2;
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    
+    // Subtle float/idle motion
+    laptop.position.y = Math.sin(Date.now() * 0.001) * 0.1;
+    laptop.rotation.y = Math.sin(Date.now() * 0.0005) * 0.05;
+    
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  });
+})();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_13 -->
+<div class="absolute bottom-20 text-center">
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-md text-primary opacity-0 translate-y-10 transition-all duration-1000" id="welcome-text">
+                            Welcome to my Portfolio
+                        </h2>
+</div>
+</div>
+</div>
+</section>
+<!-- About Me Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="about">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="relative order-2 md:order-1">
+<div class="aspect-square rounded-2xl overflow-hidden glass-card p-2">
+<img alt="Arthur Vance Portrait" class="w-full h-full object-cover rounded-xl filter grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida/AP1WRLsQ-LfyduZKp_PIRRhbfDBbYbSyYyFNuntpCPYI51jwP7GINS2uaPz_ZB9JdJDasWZ5ttynhhjma894TTFMluEMoP3_0Zg9KYF4q7EoKZk4evALuyjcl3DZpvcoBwfp2FRvu0mI7GwoTNBT88NXA88ntwA_2Oze32HRa9HiFz6Zj3aUpfuQlmnSHq3XUi6yU5seXSSrdhSLWDCnl9PDh9kGe4YP0j1SuNf-1oVx6zqM9JChFaSg8o-jX2Tx"/>
+</div>
+<div class="absolute -bottom-6 -right-6 p-6 glass-card rounded-xl hidden lg:block">
+<div class="text-primary font-bold text-4xl">8+</div>
+<div class="text-on-surface-variant font-label-sm">Years Experience</div>
+</div>
+</div>
+<div class="space-y-8 order-1 md:order-2">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Technical Excellence</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        I am Arthur Vance, a visionary Full Stack Developer dedicated to crafting seamless digital experiences that blend aesthetic precision with technical robustness. My journey started in high-performance computing, evolving into a passion for architecting scalable cloud solutions and intuitive user interfaces.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        With a deep focus on the Modern Corporate aesthetic, I help enterprises and startups alike transform complex requirements into elegant, high-impact software products.
+                    </p>
+<div class="flex gap-4">
+<a class="px-8 py-3 bg-primary text-on-primary font-bold rounded-lg hover:shadow-[0_0_20px_rgba(192,193,255,0.4)] transition-all" href="#contact">Download CV</a>
+<a class="px-8 py-3 border border-secondary text-secondary font-bold rounded-lg hover:bg-secondary/10 transition-all" href="#projects">View Projects</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="py-24 bg-surface-container-low px-margin-mobile md:px-margin-desktop" id="skills">
+<div class="max-w-container-max mx-auto text-center mb-16">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Core Competencies</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Mastering the full stack to deliver end-to-end digital mastery.</p>
+</div>
+<div class="max-w-container-max mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Frontend -->
+<div class="glass-card p-8 rounded-2xl hover:border-primary transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">terminal</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-secondary">Frontend</h3>
+<div class="flex flex-wrap gap-2">
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">React.js</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">Next.js</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">Tailwind CSS</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">TypeScript</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">Three.js</span>
+</div>
+</div>
+<!-- Backend -->
+<div class="glass-card p-8 rounded-2xl hover:border-primary transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">settings_ethernet</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-secondary">Backend</h3>
+<div class="flex flex-wrap gap-2">
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">Node.js</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">Python</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">Go</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">FastAPI</span>
+</div>
+</div>
+<!-- Database -->
+<div class="glass-card p-8 rounded-2xl hover:border-primary transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">database</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-secondary">Database</h3>
+<div class="flex flex-wrap gap-2">
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">PostgreSQL</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">Redis</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">MongoDB</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">GraphQL</span>
+</div>
+</div>
+<!-- Tools -->
+<div class="glass-card p-8 rounded-2xl hover:border-primary transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">construction</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-secondary">Tools</h3>
+<div class="flex flex-wrap gap-2">
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">Docker</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">AWS</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">Kubernetes</span>
+<span class="skill-chip px-3 py-1 rounded-full text-label-sm">CI/CD</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Showcase Section (Bento Grid) -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="projects">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+<div class="max-w-xl">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Work Portfolio</h2>
+<p class="text-on-surface-variant">A curated selection of industrial-grade solutions and creative explorations.</p>
+</div>
+<div class="flex gap-4">
+<button class="filter-btn active skill-chip px-6 py-2 rounded-lg font-bold">All</button>
+<button class="filter-btn text-on-surface-variant px-6 py-2 rounded-lg font-bold hover:text-primary">Enterprise</button>
+<button class="filter-btn text-on-surface-variant px-6 py-2 rounded-lg font-bold hover:text-primary">Personal</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-gutter auto-rows-[250px]">
+<!-- Project 1 (Enterprise) -->
+<div class="md:col-span-6 lg:col-span-8 row-span-2 group relative overflow-hidden rounded-2xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A sophisticated enterprise dashboard UI with dark charcoal theme, vibrant indigo line charts and glowing electric blue data widgets. The interface is displayed on a clean modern monitor in a high-end corporate office setting with soft ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAYLyK6kr2ZImoPxrkXqxwvqgoRWX1xzJmZdEoXFgdM2iobX9WuRLnJikH7pCWL7nmMK9LV6C0M0zMEKH9ricxK7ahJGDwNFE0mddo-X9xeIHkXbEbWU4iiYq1Y47gGiJ97ocSmjnGhSGKqbaj7RuYi2sHAKBUn9bu3insoao5q3WyC_ZhhLU4R4PVs15-Q6osmH6nJpMUO2IfwyMwNFTylNPJQPbhWG2wNSdrYUkij6tLTVa4phvDow"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-secondary font-label-sm mb-2 uppercase tracking-widest">Enterprise</span>
+<h4 class="text-headline-md font-bold mb-2">Lumina Analytics v2.0</h4>
+<p class="text-on-surface-variant line-clamp-2">Real-time data processing engine for Fortune 500 logistics tracking.</p>
+</div>
+</div>
+<!-- Project 2 (Enterprise) -->
+<div class="md:col-span-6 lg:col-span-4 row-span-1 group relative overflow-hidden rounded-2xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A digital architectural visualization of a cloud server network. Translucent glowing blue lines connect server racks in a dark, tech-focused environment. Minimalist and professional corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjxCwS6jvwngQDabJDxRNV9y_L2l4YPffNXoL7hReukm1D6mNxX53OUlDQjogB06_Lzv_DS1O9XLRh6Qjz6Zc9CfiWcLNdWo_7a4wQRKOpKCv00SX6FsSrOUB-YDSjdpr--yq-ULFccjAwRoUQrkboPBpyrNYGMalv2mRVigIYZhmeLv4wRZLiL9uzrSOKiFnntMZGHr9SNQhGLhtNWfRn75uaD9D5x9sQ3DGl5t7dQZ-gZJoDBXuE4Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background p-6 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-secondary font-label-sm uppercase">Enterprise</span>
+<h4 class="text-body-lg font-bold">Cloud Sync Hub</h4>
+</div>
+</div>
+<!-- Project 3 (Personal) -->
+<div class="md:col-span-3 lg:col-span-4 row-span-1 group relative overflow-hidden rounded-2xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A stylized 3D rendered workspace with a minimal keyboard, a glass coffee mug, and a glowing smartphone showing a vibrant health tracking app. Dark theme with neon purple and electric blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo9uo-b0EAzaE3R-jNGB70-pmeJzUvTXQFNed-Z-tyvtoiq_CZlP3Q1PrxzmZwiIUW3AvDNd2EDXQFep0awfKI4QS_IIhfU0Bt__XcV9oJmtGq3vGnCnpkUEDXWW5cPqhX4SpKWl3spuYR5fO1q7dblQhUCYbkjGXYNDgNWJF_q0P7U3ys9EWjCctkaedikDZsdBCV-xcwe1pu_HbFwmdjMwYDVHEffRCBooMDw23_ElXZOEguEsBY-w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background p-6 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-primary-container font-label-sm uppercase">Personal</span>
+<h4 class="text-body-lg font-bold">Vitality Tracker</h4>
+</div>
+</div>
+<!-- Project 4 (Enterprise) -->
+<div class="md:col-span-3 lg:col-span-4 row-span-2 group relative overflow-hidden rounded-2xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A close up of a high-tech robotic arm manufacturing precise electronic circuits in a sterile laboratory environment. The scene is lit with sharp blue and cool white spotlights, emphasizing industrial precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCkma55i2YR3UDgJDpE_hnKciPV6PsG0xCcx5jDmskO2hmN2TCU-YgxeJnaWPz4ngf3NpJh_JmPJP0awjIQo0aAKomi11znnAj5PuDfd6gjd1G7g5djCzQ3ikYVBUMLZhMqOUUpLLuBO6Y8ImUq-hcA99ZE-s56Rqi7bK0udE2P3Z_CFVmE8GXT8d4gj_N_o2OQcbMS2O1UHFtl8wG0zz_fDPtcyTfejLwxvKiO3E2l8QdYJRib1cb1w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-secondary font-label-sm uppercase">Enterprise</span>
+<h4 class="text-headline-md font-bold mb-2">AutomatePro SDK</h4>
+<p class="text-on-surface-variant">Low-latency control systems for industrial automation robotics.</p>
+</div>
+</div>
+<!-- Project 5 (Enterprise) -->
+<div class="md:col-span-6 lg:col-span-4 row-span-1 group relative overflow-hidden rounded-2xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An abstract visualization of digital encryption with cascading golden numbers and glowing blue hexagonal locks on a deep black background. Highly professional and secure mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtxw7gD3zZk-NKVsulsmaW2RKfYZJVTgBaKnkgf-2xVFbJ6_D-xGmEAL19DTMQrAHWq3j1upUqEYI8g0gtZvPv4nHKN9UU9xy5mCEf5JMC-m6y8_z14ZciWXrUAq2DuszY7u5J62BfTSmbeFybbE0aUaVC8kEq220pCJVHLATfqIDZ0uxvUnJ9sI3RudSyWHzPsD906jTFHmy3oqZJofxhM6G7naSuCEpZRWIpK42veHnhvdM2S3N7zA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background p-6 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-secondary font-label-sm uppercase">Enterprise</span>
+<h4 class="text-body-lg font-bold">SecureVault API</h4>
+</div>
+</div>
+<!-- Project 6 (Personal) -->
+<div class="md:col-span-6 lg:col-span-4 row-span-1 group relative overflow-hidden rounded-2xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A cinematic shot of a gaming keyboard with custom RGB lighting in shades of electric blue and deep purple. Atmospheric smoke swirls around the keys in a dark room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC59R1Tzdw1dCiBfSkncSnBm_SYhGIm7BikgGdDp-NNYIsq1J5QI-ED64dVNbQt4PU7ECQAbLS2W4GIpcmeknFDuSvQgTF0n2zRAUQot7rGM-PUsSbZnm3_S1T9VEhT7g2y6ieSQvXYvzaPOAY6V1SIpFp7g93RLA8LqAwYtdbwVBjHZcm0ETqsSylqR32jLFaNWiqp83Rt5ri7uqKTreNuip1UjNfjnl_2HkEJ-vQce6u5bAC4X4V8jQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background p-6 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-primary-container font-label-sm uppercase">Personal</span>
+<h4 class="text-body-lg font-bold">KeyMapper Studio</h4>
+</div>
+</div>
+<!-- Project 7 (Enterprise) -->
+<div class="md:col-span-3 lg:col-span-4 row-span-1 group relative overflow-hidden rounded-2xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A modern office lobby with a large interactive digital wall displaying stock market data in real-time. Sleek glass architecture and polished concrete floors reflect the glowing interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2xCaCvAt7P4xB0TWuCj4WgUFbT2mOwcQzLzbn-8_ws_6MGk9mlI-nt0JyO0L4H4SWO4v9ERPSTYWZ9PGdXEUMbgiBBgSE5PLU_PvKTKmL7soWP4_tIEJv8huQIpKeGT7NEWezGY2yEn4z4CoXWgAC2MrU6gRhzzdg_bhEqI8BWO7RRXM-sj0raASuZMWalL_OeqonZmMAkQ8qLZDziyRWQ9Zp_2fHaCgxLkfESQQC6m0n5IWpHYUOXQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background p-6 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-secondary font-label-sm uppercase">Enterprise</span>
+<h4 class="text-body-lg font-bold">StockFlow Wall</h4>
+</div>
+</div>
+<!-- Project 8 (Enterprise) -->
+<div class="md:col-span-3 lg:col-span-4 row-span-1 group relative overflow-hidden rounded-2xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A satellite view of a global logistics network with glowing data paths connecting major cities across continents on a dark world map. Technical and expansive feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1LGSCv3Ipb8mQF_TsvFFYqFSHazK5bVbkd8iEFjWrB6wx8vd2OkspAZjuKy6PKDD65NYKpgwoYddxwPL7H2y5FK03vJKQwGeq71ZMCojIBd1m_ri7Y6gLU0YhFPAlsOjvuDkbFil8Ne7jOJQEI0EXaO3wD4IQwrxLP7JKovFjLkgNoyZ0S6rqhhntAabuY92n5Ly1yY30vXTacnFRZFW84fLK6JU2fNaC2MFjAxTYHXepzU9QgPxMgQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background p-6 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-secondary font-label-sm uppercase">Enterprise</span>
+<h4 class="text-body-lg font-bold">GlobalLogix AI</h4>
+</div>
+</div>
+<!-- Project 9 (Personal) -->
+<div class="md:col-span-6 lg:col-span-4 row-span-1 group relative overflow-hidden rounded-2xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A minimalist music production software interface with glowing waveform visuals in electric blue and teal. The UI is clean, functional, and artistically inspired." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlGqVZZB5Ua6YxBDxe0d2rnA1zX4EUoxHTsbglsKO6hJa2pIGCXkbcnN2-oSy0_LxdUTx3pGPUi-csH3oBuBgkBKUuFRte4aDnzr6OmlvnYek-isXcbNBZXoMgj1HGS7oSNN957v10FJE6xjXHyJcG4FJO7jjntQq4qFJc2EjBa16-Eqmsebxk4t5djgkLgZL41zVQXam2YkoI_qK0dhbMqRu25t6j3SyiUxRChFJUcjl9dOFsruT4Dg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background p-6 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-primary-container font-label-sm uppercase">Personal</span>
+<h4 class="text-body-lg font-bold">SonicCanvas App</h4>
+</div>
+</div>
+<!-- Project 10 (Enterprise) -->
+<div class="md:col-span-12 lg:col-span-12 row-span-1 group relative overflow-hidden rounded-2xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An expansive data center with infinite rows of server racks, lit by rhythmic blue blinking LEDs. The perspective draws the viewer deep into the technical heart of a global digital infrastructure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPaJxO9fqOtgQRMALYppQaNoALmsDG4lPWZxrh-jw0VS1d0owmio349Pc6xAnO6MFA7qg5qTedjCn14A9iGFbCPXYb17KDXQJORIGqRHqTIm3noOMW08ddh1qg0_vedOHn9oq3uX88kyj8_d_4A8hK0yMMJznqq_DP1FK9DkaI_ML5LQ-gBx1qyZNxjwHNQZP940WWc7sYKtIEfyJIRHvpGARoDUvu9th4f9MZNFGq0vnCM2ZS5IcvUQ"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent p-12 flex flex-col justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-secondary font-label-sm uppercase tracking-widest mb-2">Flagship Enterprise Solution</span>
+<h4 class="text-display-lg-mobile md:text-headline-md font-bold mb-4">Core Infrastructure Orchestrator</h4>
+<p class="text-on-surface-variant max-w-lg">Managing multi-cloud deployment cycles for international banking systems with 99.99% uptime guarantee.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Expert Services Section -->
+<section class="py-24 bg-surface px-margin-mobile md:px-margin-desktop" id="services">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Core Offerings</h2>
+<p class="text-on-surface-variant">Tailored technical services for high-growth digital products.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="p-8 glass-card rounded-2xl border-l-4 border-l-primary group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">web</span>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Web Dev</h3>
+<p class="text-on-surface-variant text-body-md">Building high-performance, responsive web applications using the latest frameworks.</p>
+</div>
+<div class="p-8 glass-card rounded-2xl border-l-4 border-l-primary group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">api</span>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Backend API</h3>
+<p class="text-on-surface-variant text-body-md">Architecting scalable, secure RESTful and GraphQL APIs for complex ecosystems.</p>
+</div>
+<div class="p-8 glass-card rounded-2xl border-l-4 border-l-primary group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">cloud_upload</span>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Deployment</h3>
+<p class="text-on-surface-variant text-body-md">Streamlining cloud infrastructure and CI/CD pipelines for rapid delivery.</p>
+</div>
+<div class="p-8 glass-card rounded-2xl border-l-4 border-l-primary group hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">dynamic_feed</span>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Real-time</h3>
+<p class="text-on-surface-variant text-body-md">Implementing WebSocket and real-time streaming for interactive user experiences.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact & Form Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="contact">
+<div class="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-2">
+<div class="p-12 md:p-16 space-y-8 bg-surface-container-high">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Let's Build Together</h2>
+<p class="text-on-surface-variant text-body-lg">Have a project in mind or just want to chat about tech? Drop me a message and I'll get back to you within 24 hours.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">mail</span>
+</div>
+<div>
+<div class="text-label-sm text-secondary uppercase font-bold">Email Me</div>
+<div class="text-body-lg">arthur@devlumina.tech</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div>
+<div class="text-label-sm text-secondary uppercase font-bold">Base Location</div>
+<div class="text-body-lg">San Francisco, CA</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-12 md:p-16">
+<form class="space-y-6">
+<div class="grid md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-label-sm font-bold text-on-surface-variant uppercase">Name</label>
+<input class="w-full bg-surface-container border-white/10 rounded-lg p-4 focus:ring-secondary focus:border-secondary transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-label-sm font-bold text-on-surface-variant uppercase">Email</label>
+<input class="w-full bg-surface-container border-white/10 rounded-lg p-4 focus:ring-secondary focus:border-secondary transition-all" placeholder="john@example.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-sm font-bold text-on-surface-variant uppercase">Service</label>
+<select class="w-full bg-surface-container border-white/10 rounded-lg p-4 focus:ring-secondary focus:border-secondary transition-all">
+<option>Web Development</option>
+<option>Backend API</option>
+<option>Cloud Deployment</option>
+<option>Other Inquiry</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-label-sm font-bold text-on-surface-variant uppercase">Message</label>
+<textarea class="w-full bg-surface-container border-white/10 rounded-lg p-4 focus:ring-secondary focus:border-secondary transition-all" placeholder="Tell me about your project..." rows="4"></textarea>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-bold rounded-lg hover:shadow-[0_0_25px_rgba(192,193,255,0.4)] transition-all" type="submit">Send Inquiry</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-10 bg-surface border-t border-white/10">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto gap-base">
+<div class="font-headline-md text-headline-md font-bold text-primary">DevLumina</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant text-center md:text-left">
+                © 2024 DevLumina. Built with precision.
+            </div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">LinkedIn</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">GitHub</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Twitter</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple intersection observer for the "Welcome" message and animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.id === 'welcome-text') {
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const welcomeText = document.getElementById('welcome-text');
+        if (welcomeText) observer.observe(welcomeText);
+
+        // Sticky laptop behavior trigger
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            const experienceSection = document.getElementById('experience');
+            if (experienceSection) {
+                const sectionTop = experienceSection.offsetTop;
+                const sectionHeight = experienceSection.offsetHeight;
+                
+                // If user has scrolled through the sticky laptop section
+                if (scrollPos > sectionTop + sectionHeight * 0.2 && scrollPos < sectionTop + sectionHeight) {
+                    welcomeText?.classList.add('opacity-100', 'translate-y-0');
+                } else {
+                    welcomeText?.classList.remove('opacity-100', 'translate-y-0');
+                    welcomeText?.classList.add('opacity-0', 'translate-y-10');
+                }
+            }
+        });
+
+        // Micro-interactions for buttons
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => el.style.transform = 'scale(0.95)');
+            el.addEventListener('mouseup', () => el.style.transform = 'scale(1)');
+            el.addEventListener('mouseleave', () => el.style.transform = 'scale(1)');
+        });
+    </script>
+</body></html>
